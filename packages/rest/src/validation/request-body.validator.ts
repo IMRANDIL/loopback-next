@@ -10,10 +10,10 @@ import {
   SchemaObject,
   SchemasObject,
 } from '@loopback/openapi-v3';
-import util from 'node:util';
-import debugFactory from 'debug';
 import Ajv, {AsyncSchema, AsyncValidateFunction, ErrorObject} from 'ajv';
 import {AnyValidateFunction} from 'ajv/dist/types';
+import debugFactory from 'debug';
+import util from 'node:util';
 import {HttpErrors, RequestBody, RestHttpErrors} from '..';
 import {
   SchemaValidatorCache,
@@ -55,7 +55,7 @@ export async function validateRequestBody(
       parameterName: 'request body',
     });
   }
-  if (!required && !body.value) return;
+  if (!required && body.value == null) return;
 
   const schema = body.schema;
   /* istanbul ignore if */

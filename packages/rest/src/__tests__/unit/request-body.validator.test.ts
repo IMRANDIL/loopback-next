@@ -213,6 +213,19 @@ describe('validateRequestBody', () => {
     );
   });
 
+  for (const value of [false, 0, '']) {
+    it(`validates optional body value ${JSON.stringify(value)} against its schema`, async () => {
+      const schema: SchemaObject = {type: 'object'};
+
+      await expect(
+        validateRequestBody(
+          {value, schema},
+          aBodySpec(schema, {required: false}),
+        ),
+      ).to.be.rejectedWith(INVALID_MSG);
+    });
+  }
+
   it('rejects invalid values for number properties', async () => {
     const details: RestHttpErrors.ValidationErrorDetails[] = [
       {
